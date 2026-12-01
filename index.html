@@ -3,296 +3,365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TermuxVoid is an independent third-party Termux software ecosystem: security tools for ethical hacking, bug bounty, and reverse engineering, shipped as APT and Pacman repositories, compiled natively for Android.">
-  <meta name="keywords" content="termux, security tools, pentesting, apt repository, pacman repository, termuxvoid, independent termux ecosystem, third-party termux repository">
-  <meta name="theme-color" content="#0b0712">
+  <meta name="description" content="TermuxVoid is an independent Termux package ecosystem for Android and Linux. APT and Pacman repositories, Android tooling, builds, and terminal tools.">
+  <meta name="keywords" content="termux, android, linux, security tools, reverse engineering, termuxvoid, apt repository, pacman repository">
+  <meta name="theme-color" content="#f6f8fa">
   <script src="js/theme.js"></script>
-  <title>TermuxVoid — Security tools for Termux</title>
+  <title>TermuxVoid — Termux package ecosystem</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <meta property="og:title" content="TermuxVoid — Security tools for Termux">
-  <meta property="og:description" content="Security tools for Termux from TermuxVoid, an independent third-party software ecosystem, shipped as APT and Pacman repositories. Browse the live registry.">
+  <meta property="og:title" content="TermuxVoid — Termux package ecosystem">
+  <meta property="og:description" content="An independent Termux package ecosystem for Android and Linux. APT and Pacman repositories, Android tooling, builds, and terminal tools.">
   <meta property="og:image" content="assets/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://termuxvoid.github.io">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="feed" id="feed" aria-hidden="true"></div>
+  <a class="skip" href="#overview">Skip to content</a>
 
   <header class="masthead">
     <div class="masthead__inner">
-      <a class="masthead__brand" href="#top">
-        <span class="mark"><img src="assets/logo.png" alt="TermuxVoid logo" width="28" height="28"></span>
+      <a class="masthead__brand" href="#overview">
+        <span class="mark"><img src="assets/logo.png" alt="TermuxVoid logo" width="24" height="24"></span>
         <span class="wordmark">TermuxVoid</span>
       </a>
+      <span class="masthead__tag">Independent Termux ecosystem</span>
       <nav class="masthead__nav" id="navLinks" aria-label="Primary">
         <a href="#overview">Overview</a>
-        <a href="#tools">Tools</a>
-        <a href="#installation">Install</a>
-        <a href="#faq">FAQ</a>
-        <a href="#support">Support</a>
+        <a href="#projects">Projects</a>
+        <a href="#registry">Package index</a>
+        <a href="#packages">Install</a>
+        <a href="#notes">Notes</a>
+        <a href="#join">Community</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-ico"></span><span class="theme-lbl"></span></button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-ico" aria-hidden="true"><svg class="ico ico--sm ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="ico ico--sm ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg></span><span class="theme-lbl"></span></button>
       <button class="masthead__menu" id="menuBtn" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero__inner">
-      <div class="hero__copy">
-        <div class="hero__eyebrow">
-          <span class="status"><i></i> Repository active</span>
-          <span class="hero__ref">TVD-2026 · APT + PACMAN</span>
-        </div>
-        <h1>Security tools,<br><span>built for Termux.</span></h1>
-        <p class="hero__lede">An independent third-party Termux ecosystem for ethical hacking, bug bounty, and reverse engineering. Native Android builds, the same tools on APT and Pacman, one command to install.</p>
-
-        <div class="hero__actions">
-          <a class="btn" href="#tools">Browse tools <span class="arrow">↓</span></a>
-          <a class="btn btn--ghost" href="#installation">Setup repo <span class="arrow">→</span></a>
-        </div>
-
-        <div class="hero__meta">
-          <span><b id="heroCount">—</b> tools</span>
-          <span>APT <i>+</i> Pacman</span>
-          <span>BSD-3-Clause</span>
-        </div>
-      </div>
-
-      <div class="hero__showcase" aria-hidden="true">
-        <div class="mosaic">
-          <span class="mosaic__tile"><img src="assets/icons/sqlmap.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/metasploit-framework.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/hashcat.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/ffuf.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/nuclei.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/sherlock.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/bettercap.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/ghidra.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/wpscan.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/amass.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/aircrack-ng.svg" alt="" width="52" height="52"></span>
-          <span class="mosaic__tile"><img src="assets/icons/zaproxy.svg" alt="" width="52" height="52"></span>
-        </div>
-        <div class="mosaic__tag"><i></i><b id="heroCount2">—</b> tools in the index</div>
-      </div>
-    </div>
-  </section>
-
-  <main class="wrap">
-
-    <section class="section" id="overview">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">01 · Overview</span>
-          <h2>What is TermuxVoid?</h2>
-        </div>
-      </div>
-      <div class="overview-grid">
-        <div class="prose">
-          <p>TermuxVoid is an independent third-party Termux software ecosystem. It provides extra tools that are not in the official repos, or are excluded from them: ethical hacking, bug bounty, cyber security, reverse engineering, and Android utilities.</p>
-          <p>The same packages ship as both an <strong>APT (dpkg)</strong> and a <strong>Pacman</strong> repository. They are compiled natively for Android, so <code>pkg install</code> works on either setup.</p>
-          <p>Every tool on this page is read live from the repository index. Nothing is hard-coded and nothing is out of date.</p>
-        </div>
-        <div class="stats-card">
-          <div class="stats-card__row">
-            <span>Tools available</span>
-            <strong class="live" id="toolCount">—</strong>
-          </div>
-          <div class="stats-card__row">
-            <span>Updates</span>
-            <strong>24/7</strong>
-          </div>
-          <div class="stats-card__row">
-            <span>License</span>
-            <strong>BSD-3</strong>
-          </div>
-          <div class="stats-card__row">
-            <span>Install</span>
-            <strong class="mono">pkg install</strong>
-          </div>
-        </div>
-      </div>
-      <div class="syncline" id="syncLine">
-        <span class="sync"><i></i><span id="syncStamp">INDEX LOADED —</span></span>
-        <span class="aside" id="syncAside">reading the repository…</span>
-      </div>
-    </section>
-
-    <section class="section" id="tools">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">02 · Live registry</span>
-          <h2>Browse tools</h2>
-        </div>
-        <p class="section__subtitle">Filtered straight from the repository index. Search by name, category, or description.</p>
-      </div>
-
-      <div class="toolbar">
-        <div class="searchbar">
-          <svg class="searchbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input type="text" id="searchInput" placeholder="Search tools by name, category, or description…" autocomplete="off" spellcheck="false" aria-label="Search tools">
-          <button class="clear" id="searchClear" type="button" aria-label="Clear search">&times;</button>
-        </div>
-        <div class="chips" id="groupChips" aria-label="Filter by category"></div>
-      </div>
-
-      <p class="search-meta" id="searchMeta" aria-live="polite">Loading tools…</p>
-      <div class="records" id="toolsGrid">
-        <div class="loader loader--full"><span class="loader__spinner"></span><span>Reading repository index…</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="installation">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">03 · Setup</span>
-          <h2>Add the repository</h2>
-        </div>
-        <p class="section__subtitle">Pick the setup that matches your Termux install, then install any tool with <code>pkg install</code>.</p>
-      </div>
-
-      <div class="cmdplate cmdplate--primary">
-        <div class="cmdplate__label"><span>APT / dpkg setup</span><span class="idx">CMD.01</span><button class="cmdplate__copy" type="button" data-copy="curl -fsSL https://v.gd/termuxvoid_apt | bash">Copy</button></div>
-        <pre><code>curl -fsSL https://v.gd/termuxvoid_apt | bash</code></pre>
-      </div>
-
-      <div class="cmdplate cmdplate--primary">
-        <div class="cmdplate__label"><span>Pacman setup</span><span class="idx">CMD.02</span><button class="cmdplate__copy" type="button" data-copy="curl -fsSL https://v.gd/termuxvoid_pacman | bash">Copy</button></div>
-        <pre><code>curl -fsSL https://v.gd/termuxvoid_pacman | bash</code></pre>
-      </div>
-
-      <div class="cmdplate">
-        <div class="cmdplate__label"><span>Install any tool</span><span class="idx">CMD.03</span><button class="cmdplate__copy" type="button" data-copy="pkg install &lt;tool-name&gt;">Copy</button></div>
-        <pre><code>pkg install &lt;tool-name&gt;</code></pre>
-      </div>
-
-      <div class="cmdplate cmdplate--live">
-        <div class="cmdplate__label"><span>Example</span><span class="idx">CMD.04</span><button class="cmdplate__copy" type="button" data-copy="pkg install metasploit-framework">Copy</button></div>
-        <pre><code>pkg install metasploit-framework</code></pre>
-      </div>
-
-      <p class="inst-sub">On a full Pacman setup you can also use <code>pacman -S &lt;tool-name&gt;</code>. Sources:
-        <a href="https://github.com/termuxvoid/repo" target="_blank" rel="noopener">APT repo</a> ·
-        <a href="https://github.com/termuxvoid/pacman-repo" target="_blank" rel="noopener">Pacman repo</a>
-      </p>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">04 · Notes</span>
-          <h2>Registry notes &amp; FAQ</h2>
-        </div>
-      </div>
-
-      <details class="note">
-        <summary>Are these tools legal to use?</summary>
-        <div class="note__body">
-          <p>All tools are for <strong>legal security research and ethical hacking</strong> only. Always get permission before testing systems you do not own.</p>
-        </div>
-      </details>
-
-      <details class="note">
-        <summary>How often are tools updated?</summary>
-        <div class="note__body">
-          <ul>
-            <li>Security patches within 24 hours</li>
-            <li>Version updates every Sunday</li>
-            <li>Emergency fixes as needed</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="note">
-        <summary>Can I request a new tool?</summary>
-        <div class="note__body">
-          <p>Yes. Use GitHub Issues, Telegram, or email:</p>
-          <ul>
-            <li><a href="https://github.com/TermuxVoid/repo/issues">GitHub Issues</a></li>
-            <li>Telegram <a href="https://t.me/termuxvoid">@termuxvoid</a></li>
-            <li>Email <a href="mailto:termuxvoid@gmail.com">termuxvoid@gmail.com</a></li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="note">
-        <summary>How do I report a broken package?</summary>
-        <div class="note__body">
-          <p>Open an issue on <a href="https://github.com/TermuxVoid/repo/issues">GitHub</a> with the tool name and the error output. We aim to fix reported issues within 24 hours.</p>
-        </div>
-      </details>
-    </section>
-
-    <section class="section" id="support">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">05 · Community</span>
-          <h2>Support &amp; community</h2>
-        </div>
-      </div>
-      <div class="desk">
-        <a href="https://t.me/termuxvoid" target="_blank" rel="noopener">
-          <span class="desk__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 18-2.5-7-6-2.5L21 3Z"/><path d="m9 14 5-5"/></svg></span>
-          <span><b>Telegram</b><small>@termuxvoid</small></span>
-          <span class="desk__arrow">↗</span>
-        </a>
-        <a href="https://youtube.com/@alienkrishnorg" target="_blank" rel="noopener">
-          <span class="desk__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></span>
-          <span><b>YouTube</b><small>@alienkrishnorg</small></span>
-          <span class="desk__arrow">↗</span>
-        </a>
-        <a href="https://github.com/TermuxVoid/repo/issues" target="_blank" rel="noopener">
-          <span class="desk__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M12 12.5v3"/></svg></span>
-          <span><b>GitHub</b><small>Report an issue</small></span>
-          <span class="desk__arrow">↗</span>
-        </a>
-      </div>
-      <p class="desk-note">Star the repo · Report issues responsibly · Share with the community</p>
-    </section>
-
-  </main>
-
-  <footer class="colophon">
-    <div class="colophon__grid">
-      <div class="colophon__brand">
-        <a class="masthead__brand" href="#top">
-          <span class="mark"><img src="assets/logo.png" alt="" width="28" height="28"></span>
-          <span class="wordmark">TermuxVoid</span>
-        </a>
-        <p>Security tools for Termux. Built for security researchers.</p>
-      </div>
-      <div>
-        <h3>Site</h3>
-        <ul>
+  <div class="page">
+    <aside class="page__side" aria-label="Page navigation">
+      <div class="side-card">
+        <p class="side-card__title">On this page</p>
+        <ul class="side-nav">
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#tools">Tools</a></li>
-          <li><a href="#installation">Installation</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#registry">Package index</a></li>
+          <li><a href="#packages">Install</a></li>
+          <li><a href="#notes">Notes</a></li>
+          <li><a href="#join">Community</a></li>
         </ul>
       </div>
-      <div>
-        <h3>Resources</h3>
-        <ul>
+
+      <div class="side-card">
+        <p class="side-card__title">Repositories</p>
+        <ul class="side-links">
           <li><a href="https://github.com/termuxvoid/repo" target="_blank" rel="noopener">APT repository</a></li>
           <li><a href="https://github.com/termuxvoid/pacman-repo" target="_blank" rel="noopener">Pacman repository</a></li>
-          <li><a href="https://github.com/TermuxVoid/repo/blob/main/assets/PACKAGES.md" target="_blank" rel="noopener">Package list</a></li>
-          <li><a href="https://github.com/TermuxVoid/repo/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li>
+          <li><a href="https://github.com/termuxvoid/repo/blob/main/assets/PACKAGES.md" target="_blank" rel="noopener">APT package catalog</a></li>
+          <li><a href="https://github.com/termuxvoid/pacman-repo/blob/main/assets/PACKAGES.md" target="_blank" rel="noopener">Pacman package catalog</a></li>
+          <li><a href="https://github.com/termuxvoid" target="_blank" rel="noopener">GitHub organization</a></li>
         </ul>
       </div>
-    </div>
-    <div class="colophon__credits">
-      © 2026 TermuxVoid · Maintained by <a href="https://github.com/Anon4You" target="_blank" rel="noopener">Alienkrishn</a>
+
+      <div class="side-card">
+        <p class="side-card__title">Community</p>
+        <ul class="side-links">
+          <li><a href="https://t.me/termuxvoid" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://github.com/TermuxVoid/repo/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a href="https://termuxvoid.github.io/support-me" target="_blank" rel="noopener">Support</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="page__main">
+
+      <section class="intro" id="overview">
+        <p class="crumb">TermuxVoid / Overview</p>
+        <h1>TermuxVoid</h1>
+        <p class="intro__lede">An independently maintained package ecosystem for Termux on Android. TermuxVoid publishes the same tools for APT and Pacman, with package scripts, PKGBUILDs, and source links kept in the open.</p>
+
+        <dl class="facts">
+          <div><dt>Packages</dt><dd><b id="toolCount">—</b></dd></div>
+          <div><dt>Package managers</dt><dd>APT + Pacman</dd></div>
+          <div><dt>Platform</dt><dd>Android 7.0+</dd></div>
+          <div><dt>License</dt><dd>BSD-3-Clause</dd></div>
+        </dl>
+
+        <p class="intro__links"><a href="#registry">Browse the package index</a> · <a href="#packages">Install the repository</a> · <a href="https://github.com/termuxvoid" target="_blank" rel="noopener">Source on GitHub</a></p>
+
+        <p class="notice">TermuxVoid is an independent community project. It is not affiliated with or endorsed by the Termux project. Package scripts run with your permissions; read the <code>postinst</code> or <code>PKGBUILD</code> before installing a tool you do not trust.</p>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <span class="eyebrow">Maintained here</span>
+          <h2>Projects</h2>
+          <p class="section__subtitle">TermuxVoid is more than one repository. The community maintains packages, Android tooling, build ports, and terminal customization.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Project</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/repo" target="_blank" rel="noopener">APT repository</a></td>
+                <td>Packages</td>
+                <td>250+ tools, signed metadata, and readable <code>postinst</code> scripts.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/pacman-repo" target="_blank" rel="noopener">Pacman repository</a></td>
+                <td>Packages</td>
+                <td>The same package set as PKGBUILDs for full Pacman Termux.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/tvpkg" target="_blank" rel="noopener">tvpkg</a></td>
+                <td>Packages</td>
+                <td>A terminal UI for browsing and installing packages on either backend.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/apkgen-cli" target="_blank" rel="noopener">apkgen-cli</a></td>
+                <td>Android</td>
+                <td>Generate Android APKs from local templates: clone, rename, restructure, build.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/flutter-termux" target="_blank" rel="noopener">flutter-termux</a></td>
+                <td>Build</td>
+                <td>The Flutter SDK, prebuilt and patched for Termux.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/ttt-termux" target="_blank" rel="noopener">ttt-termux</a></td>
+                <td>Build</td>
+                <td>TTT built from source for all four Termux architectures.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/MorphShell" target="_blank" rel="noopener">MorphShell</a></td>
+                <td>Terminal</td>
+                <td>Smart prompt, syntax highlighting, and a changing ASCII banner.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/TermuxVoid-Theme" target="_blank" rel="noopener">TermuxVoid-Theme</a></td>
+                <td>Terminal</td>
+                <td>Fish, Starship, colors, fonts, and banners in one setup.</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/termuxvoid/Void-Fonts" target="_blank" rel="noopener">Void-Fonts</a></td>
+                <td>Terminal</td>
+                <td>Terminal font management with backups.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-more"><a href="https://github.com/termuxvoid" target="_blank" rel="noopener">All repositories on GitHub</a></p>
+      </section>
+
+      <section class="section" id="registry">
+        <div class="section-head">
+          <span class="eyebrow">Search and install</span>
+          <h2>Package index</h2>
+          <p class="section__subtitle">Live search reads the APT package index; the same catalog is published for Pacman. Search names, descriptions, and sections. Press <kbd>/</kbd> to focus, <kbd>Esc</kbd> to leave.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="searchbar">
+            <svg class="searchbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="text" id="searchInput" placeholder="Search packages…" autocomplete="off" spellcheck="false" aria-label="Search packages">
+            <button class="clear" id="searchClear" type="button" aria-label="Clear search"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="chips" id="groupChips" aria-label="Filter by category"></div>
+        </div>
+
+        <div class="index-status">
+          <p class="search-meta" id="searchMeta" aria-live="polite">Loading packages…</p>
+          <div class="syncline" id="syncLine">
+            <span class="sync"><i></i><span id="syncStamp">INDEX LOADED —</span></span>
+            <span class="aside" id="syncAside">reading the repository…</span>
+          </div>
+        </div>
+
+        <div class="records" id="toolsGrid">
+          <div class="loader loader--full"><span class="loader__spinner"></span><span>Reading repository index…</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="packages">
+        <div class="section-head">
+          <span class="eyebrow">Install</span>
+          <h2>Use the packages</h2>
+          <p class="section__subtitle">Using the APT bootstrap? Run the first command. Using the Pacman bootstrap? Run the second. Both publish the same package set.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-col">
+            <h3>APT bootstrap</h3>
+            <p class="install-note">Adds the TermuxVoid source and GPG key, installs the X11 and glibc repos when missing, runs <code>apt update</code>, and installs <code>tvpkg</code>.</p>
+            <div class="cmdplate">
+              <div class="cmdplate__label">
+                <span>APT repository setup</span>
+                <span class="idx">CMD</span>
+                <button class="cmdplate__copy" type="button" data-copy="curl -fsSL https://v.gd/termuxvoid_apt | bash"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code>curl -fsSL https://v.gd/termuxvoid_apt | bash</code></pre>
+            </div>
+          </div>
+
+          <div class="install-col">
+            <h3>Pacman bootstrap</h3>
+            <p class="install-note">Run inside a full Pacman bootstrap. Backs up <code>pacman.conf</code>, adds <code>[termuxvoid]</code> with <code>SigLevel = Required DatabaseOptional</code>, imports and locally signs the key, then installs <code>base-devel</code>, <code>gcc-libs-glibc</code>, and <code>tvpkg</code>.</p>
+            <div class="cmdplate">
+              <div class="cmdplate__label">
+                <span>Pacman repository setup</span>
+                <span class="idx">CMD</span>
+                <button class="cmdplate__copy" type="button" data-copy="curl -fsSL https://v.gd/termuxvoid_pacman | bash"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code>curl -fsSL https://v.gd/termuxvoid_pacman | bash</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-grid install-grid--tools">
+          <div class="install-col">
+            <h3>Install a tool — APT</h3>
+            <p class="install-note">Run <code>tvpkg</code> for a terminal UI over the same catalog.</p>
+            <div class="cmdplate">
+              <div class="cmdplate__label">
+                <span>Install with APT</span>
+                <span class="idx">CMD</span>
+                <button class="cmdplate__copy" type="button" data-copy="pkg install &lt;tool-name&gt;"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code>pkg install &lt;tool-name&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="install-col">
+            <h3>Install a tool — Pacman</h3>
+            <p class="install-note">Install from the same package set with <code>pacman</code>; <code>tvpkg</code> is the same catalog in a TUI.</p>
+            <div class="cmdplate">
+              <div class="cmdplate__label">
+                <span>Install with Pacman</span>
+                <span class="idx">CMD</span>
+                <button class="cmdplate__copy" type="button" data-copy="pacman -S &lt;tool-name&gt;"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code>pacman -S &lt;tool-name&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="install-warn">Both setup commands pipe a remote script into <code>bash</code>. If you want to see what changes, read <a href="https://github.com/termuxvoid/repo/blob/main/install.sh" target="_blank" rel="noopener">install.sh</a> or <a href="https://github.com/termuxvoid/pacman-repo/blob/main/install-repo.sh" target="_blank" rel="noopener">install-repo.sh</a> first.</p>
+        <p class="install-warn">If a command fails to resolve, enable Private DNS on Android (for example <code>dns.google</code>) or copy the current command from the <a href="https://github.com/termuxvoid" target="_blank" rel="noopener">TermuxVoid org profile README</a>.</p>
+
+        <h3 class="subhead">How packages work</h3>
+        <dl class="spec">
+          <div class="spec__row">
+            <dt>APT</dt>
+            <dd>Each package is a <code>DEBIAN/postinst</code> script in the <a href="https://github.com/termuxvoid/repo" target="_blank" rel="noopener">APT repository</a>. It downloads a pinned upstream release or builds from source, then exposes the binary through <code>$PREFIX/bin</code>. Metadata is GPG-signed (<code>InRelease</code>); package contents are not individually signed.</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Pacman</dt>
+            <dd>The matching <code>PKGBUILD</code> and <code>.install</code> script live in the <a href="https://github.com/termuxvoid/pacman-repo" target="_blank" rel="noopener">Pacman repository</a>. Pacman verifies package signatures; the database signature is optional. The installer adds <code>base-devel</code> and <code>gcc-libs-glibc</code>, and links the glibc <code>resolv.conf</code>.</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Sync</dt>
+            <dd>The same package set is published to both. The APT definition and the PKGBUILD are kept in sync by the maintainers.</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Checksums</dt>
+            <dd>Fixed-version downloads use pinned SHA-256 hashes where upstream publishes stable artifacts. Git clones, <code>pip</code>/<code>gem</code> installs, and upstream installers are not hash-pinned.</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Runtime</dt>
+            <dd>Termux from F-Droid or GitHub, Android 7.0 or newer. No root unless a tool asks for it. GUI tools may need Termux:X11 or the glibc repositories.</dd>
+          </div>
+          <div class="spec__row">
+            <dt>Tooling</dt>
+            <dd><code>tvpkg</code> (<code>tvp</code>) is a terminal UI for browsing, installing, and removing packages on either backend. <code>pkg</code> and <code>pacman</code> stay fully supported.</dd>
+          </div>
+        </dl>
+        <p class="spec__warn">Package scripts run with your permissions. Read the <code>postinst</code> or <code>PKGBUILD</code> before installing a tool you do not trust.</p>
+      </section>
+
+      <section class="section" id="notes">
+        <div class="section-head">
+          <span class="eyebrow">Questions</span>
+          <h2>Notes</h2>
+          <p class="section__subtitle">Short answers, kept in sync with the repository README.</p>
+        </div>
+
+        <div class="notes">
+          <details class="note">
+            <summary>Is this repository safe?</summary>
+            <div class="note__body"><p>No package is guaranteed safe. Read the package script and the upstream source, and test unfamiliar tools in isolation.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>Who runs TermuxVoid?</summary>
+            <div class="note__body"><p>TermuxVoid is an independent community project maintained by Alienkrishn and contributors. It is not affiliated with or endorsed by the Termux project.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>Why scripts instead of binaries?</summary>
+            <div class="note__body"><p>A script fetches a pinned release or builds from source at install time, so the repo stays small and nothing goes stale. The tradeoff: installs can take time, and disk usage ranges from a few megabytes to several hundred.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>How often are packages updated?</summary>
+            <div class="note__body"><p>There is no fixed schedule. TermuxVoid is independently maintained, so updates land as upstream releases are verified and issues are handled; security-relevant fixes are prioritized.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>Can I request a new tool?</summary>
+            <div class="note__body"><p>Yes. Open an <a href="https://github.com/TermuxVoid/repo/issues" target="_blank" rel="noopener">issue</a> or ask on <a href="https://t.me/termuxvoid" target="_blank" rel="noopener">Telegram</a>.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>Does this replace the official Termux repositories?</summary>
+            <div class="note__body"><p>No. It is an additional source for tools that are not available upstream.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>Which Termux build do I need?</summary>
+            <div class="note__body"><p>Install Termux from <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">F-Droid</a> or <a href="https://github.com/termux/termux-app/releases" target="_blank" rel="noopener">GitHub</a>. Android 7.0 or newer. The Play Store build is not supported. Pacman setups also need the full Pacman bootstrap.</p></div>
+          </details>
+
+          <details class="note">
+            <summary>Are these tools legal to use?</summary>
+            <div class="note__body"><p>Only for authorized security research and testing. Unauthorized access or interception is illegal.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="join">
+        <div class="section-head">
+          <span class="eyebrow">Get involved</span>
+          <h2>Community</h2>
+          <p class="section__subtitle">Independently maintained by the Termux community. Report TermuxVoid package issues here, not to the official Termux project.</p>
+        </div>
+
+        <ul class="support-list">
+          <li><a href="https://t.me/termuxvoid" target="_blank" rel="noopener"><span class="support-list__key">Telegram</span><span class="support-list__val">@termuxvoid</span><span class="arrow">↗</span></a></li>
+          <li><a href="https://github.com/termuxvoid" target="_blank" rel="noopener"><span class="support-list__key">GitHub</span><span class="support-list__val">termuxvoid</span><span class="arrow">↗</span></a></li>
+          <li><a href="https://github.com/TermuxVoid/repo/issues" target="_blank" rel="noopener"><span class="support-list__key">Issues</span><span class="support-list__val">TermuxVoid/repo/issues</span><span class="arrow">↗</span></a></li>
+          <li><a href="https://youtube.com/@alienkrishnorg" target="_blank" rel="noopener"><span class="support-list__key">YouTube</span><span class="support-list__val">@alienkrishnorg</span><span class="arrow">↗</span></a></li>
+          <li><a href="mailto:termuxvoid@gmail.com"><span class="support-list__key">Email</span><span class="support-list__val">termuxvoid@gmail.com</span><span class="arrow">↗</span></a></li>
+          <li><a href="https://termuxvoid.github.io/support-me" target="_blank" rel="noopener"><span class="support-list__key">Support</span><span class="support-list__val">Help keep the builds running</span><span class="arrow">↗</span></a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p><strong>TermuxVoid</strong> · Independent community project · BSD-3-Clause</p>
+      <p><a href="https://github.com/termuxvoid" target="_blank" rel="noopener">GitHub</a> · <a href="https://t.me/termuxvoid" target="_blank" rel="noopener">Telegram</a> · <a href="https://github.com/TermuxVoid/repo/issues" target="_blank" rel="noopener">Issues</a> · <a href="https://termuxvoid.github.io/support-me" target="_blank" rel="noopener">Support</a></p>
+      <p>Not affiliated with or endorsed by the Termux project.</p>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-
-  <noscript><p class="noscript">JavaScript is required to load the live tool index.</p></noscript>
+  <noscript><p class="noscript">JavaScript is required to load the live package index.</p></noscript>
 
   <script src="js/packages.js"></script>
   <script src="assets/icons/manifest.js"></script>

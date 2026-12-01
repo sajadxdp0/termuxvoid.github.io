@@ -5,45 +5,49 @@
 <h1 align="center">TermuxVoid Website</h1>
 
 <p align="center">
-  Official landing page for TermuxVoid, an independent third-party Termux software ecosystem — security tools for Termux, available as both APT (dpkg) and Pacman repositories.
+  Documentation-style site for TermuxVoid, an independently maintained community ecosystem for people learning Android and Linux with Termux — projects, security tools, Android tooling, builds, AI tools, and terminal customization, available as both APT (dpkg) and Pacman repositories.
 </p>
 
 <p align="center">
-  <a href="https://termuxvoid.github.io"><img src="https://img.shields.io/badge/Site-Live-fd7d00?style=for-the-badge&logo=googlechrome&logoColor=000" alt="Live Site"></a>
-  <a href="https://github.com/TermuxVoid/repo/stargazers"><img src="https://img.shields.io/github/stars/TermuxVoid/repo?style=for-the-badge&logo=github&color=fd7d00&labelColor=0a0a0a" alt="Stars"></a>
-  <a href="https://github.com/TermuxVoid/repo/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-BSD_3--Clause-fd7d00?style=for-the-badge&logo=opensourceinitiative&logoColor=000" alt="License"></a>
-  <a href="https://t.me/termuxvoid"><img src="https://img.shields.io/badge/Telegram-Join-fd7d00?style=for-the-badge&logo=telegram&logoColor=000" alt="Telegram"></a>
+  <a href="https://termuxvoid.github.io"><img src="https://img.shields.io/badge/Site-Live-0969da?style=for-the-badge&logo=googlechrome&logoColor=000" alt="Live Site"></a>
+  <a href="https://github.com/TermuxVoid/repo/stargazers"><img src="https://img.shields.io/github/stars/TermuxVoid/repo?style=for-the-badge&logo=github&color=0969da&labelColor=0a0a0a" alt="Stars"></a>
+  <a href="https://github.com/TermuxVoid/repo/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-BSD_3--Clause-0969da?style=for-the-badge&logo=opensourceinitiative&logoColor=000" alt="License"></a>
+  <a href="https://t.me/termuxvoid"><img src="https://img.shields.io/badge/Telegram-Join-0969da?style=for-the-badge&logo=telegram&logoColor=000" alt="Telegram"></a>
 </p>
 
 ---
 
 ## Overview
 
-A "Live Registry" single-page site built with vanilla HTML, CSS, and JavaScript. It reads package metadata directly from the TermuxVoid repository, so the tool list, counts, versions, and dependencies are never hard-coded. TermuxVoid ships the same tools as both an APT (dpkg) and a Pacman repository, so `pkg install` works on either setup.
+A documentation-style site built with vanilla HTML, CSS, and JavaScript: projects, a live package index, install commands, packaging notes, and community links. The registry reads package metadata directly from the TermuxVoid repository, so the tool list, counts, versions, and dependencies are never hard-coded. TermuxVoid publishes the same package set to both an APT (dpkg) and a Pacman repository.
 
-The interface uses a dark repository shell with a warm paper content area, an orange accent, tool icons, and a Kali-inspired category/tool layout.
+The interface uses a light/dark theme with a dark masthead, bordered cards, system sans and monospace fonts, blue links, filter pills, and a vertical package list with package metadata. It follows the system light/dark preference unless the visitor explicitly switches themes. No framework, no build step.
 
 ## Features
 
 | Feature | Description |
 |---|---|
 | **Live Registry** | Every tool, count, version, and dependency is fetched from the remote `Packages` index |
+| **Interface** | Light/dark theme, bordered cards, filter pills, and a sticky page sidebar |
+| **Projects** | Real TermuxVoid projects: APT and Pacman repositories, tvpkg, apkgen-cli, Flutter, TTT, MorphShell, themes, and fonts |
 | **Category Filters** | Filter by recon, network, tunnels, web, exploitation, passwords, AI, Android, crypto, OSINT, utilities, development, and other |
 | **Tool Icons** | SVG and PNG icons live in `assets/icons/`; a default icon is shown automatically when a package has no icon yet |
-| **Tool Detail Pages** | Record sheets with version, architecture, dependencies, install command, and source links |
+| **Package List** | Full-width repository-style rows with icon, version, description, category, install command, and record link |
 | **Search** | Search names, descriptions, sections, and categories; press `/` to focus and `Esc` to dismiss |
-| **Full-Index Reveal** | The front door shows the first 9 records; one click reveals the full index |
+| **Index Preview** | The index shows the first 10 records; one click reveals the full catalog |
 | **Copy to Clipboard** | One-tap copy for repository setup commands and install commands |
-| **Theme Switch** | Light and dark themes, persisted in `localStorage`, with system preference as the fallback |
-| **Responsive** | Mobile navigation, responsive cards, and a stacked tool detail layout |
+| **Packaging Notes** | The "How it works" section documents package scripts, checksums, signed metadata, catalogs, runtime, and tvpkg |
+| **README-Synced FAQ** | Registry notes mirror the repository README instead of making separate promises |
+| **Theme Switch** | Follows the system light/dark preference by default; an explicit choice persists in `localStorage` |
+| **Responsive** | Mobile navigation and stacked package record layout |
 | **Zero Dependencies** | Pure HTML/CSS/JS — no bundler, no framework, no npm |
 
 ## Project Structure
 
 ```
 .
-├── index.html             # Landing page (hero, registry, install, FAQ, support)
-├── tool.html              # Tool detail page
+├── index.html             # Main page (overview, projects, package index, install, notes, community)
+├── tool.html              # Package detail page
 ├── assets/
 │   ├── logo.png           # Site logo
 │   ├── favicon.png        # Favicon
@@ -55,8 +59,8 @@ The interface uses a dark repository shell with a warm paper content area, an or
 └── js/
     ├── packages.js        # Debian Packages parser and cached fetch (IIFE)
     ├── common.js          # Shared escape, URL, icon, copy, menu, scroll helpers
-    ├── app.js             # Registry rendering, filters, search, scroll chrome
-    └── theme.js           # Early theme apply + light/dark toggle
+    ├── app.js             # Package index rendering, filters, search, stats, scroll chrome
+    └── theme.js           # Early theme apply, system preference, light/dark toggle
 ```
 
 ## Adding a Tool Icon
@@ -83,7 +87,7 @@ Or visit the live site: **[termuxvoid.github.io](https://termuxvoid.github.io)**
 
 ## Adding the Repository (Termux)
 
-TermuxVoid ships the same tools as both an APT and a Pacman repository. Add the one matching your setup:
+TermuxVoid publishes the same package set to both an APT and a Pacman repository. Add the one matching your setup:
 
 **APT (dpkg) Termux**
 
@@ -97,11 +101,13 @@ curl -fsSL https://v.gd/termuxvoid_apt | bash
 curl -fsSL https://v.gd/termuxvoid_pacman | bash
 ```
 
-Once added, install any tool with `pkg install` — it works on both APT and Pacman setups:
+If a short link fails to resolve, enable Private DNS on Android (for example `dns.google`) or use the direct commands from the [TermuxVoid org profile README](https://github.com/termuxvoid).
+
+Once added, install any tool with the command for your setup:
 
 ```bash
-# Install any tool
-pkg install <tool-name>
+pkg install <tool-name>    # APT bootstrap
+pacman -S <tool-name>      # Pacman bootstrap
 ```
 
 ## Tech Stack
@@ -109,8 +115,8 @@ pkg install <tool-name>
 - **HTML5** — semantic markup
 - **CSS3** — custom properties, responsive grid, reduced-motion support
 - **Vanilla JS** — IIFE modules, `fetch` API, `Clipboard` API
-- **Google Fonts** — Inter (prose and UI) + JetBrains Mono (labels, commands, index data)
-- **Icons** — project logos from upstream repositories and websites, a few Kali Linux tool icons, Simple Icons brand marks (CC0), custom SVG/PNG icons, and a default fallback
+- **System fonts** — system sans stack for prose, native monospace for code and package data
+- **Icons** — project logos from upstream repositories and websites, Simple Icons brand marks (CC0), custom SVG/PNG icons, and a default fallback
 
 ## Contributing
 
@@ -129,7 +135,7 @@ pkg install <tool-name>
 
 ## Credits
 
-Some tool icons are from Kali Linux. Some brand marks are from [Simple Icons](https://simpleicons.org/) (CC0 1.0). Other logos belong to their respective projects and are used for identification. Remaining icons are custom assets made for this site. Trademarks remain with their owners.
+Some tool icons come from upstream projects. Some brand marks are from [Simple Icons](https://simpleicons.org/) (CC0 1.0). Other logos belong to their respective projects and are used for identification. Remaining icons are custom assets made for this site. Trademarks remain with their owners.
 
 ## License
 

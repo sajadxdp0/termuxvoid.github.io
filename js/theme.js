@@ -6,13 +6,8 @@
 
 const Theme = (() => {
   const STORAGE_KEY = 'termuxvoid-theme';
-  const COLORS = { dark: '#0b0712', light: '#f7f2ea' };
-
-  function systemTheme() {
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-  }
+  const COLORS = { dark: '#0d1117', light: '#f6f8fa' };
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function savedTheme() {
     try {
@@ -21,6 +16,10 @@ const Theme = (() => {
     } catch (_) {
       return null;
     }
+  }
+
+  function systemTheme() {
+    return media && media.matches ? 'dark' : 'light';
   }
 
   function resolve() {
@@ -34,10 +33,8 @@ const Theme = (() => {
     document.querySelectorAll('.theme-toggle').forEach((button) => {
       button.setAttribute('data-theme', theme);
       button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      const icon = button.querySelector('.theme-ico');
-      if (icon) icon.textContent = theme === 'dark' ? '\u2600' : '\u263e';
       const label = button.querySelector('.theme-lbl');
-      if (label) label.textContent = theme === 'dark' ? 'light' : 'dark';
+      if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
     });
   }
 
@@ -54,11 +51,12 @@ const Theme = (() => {
     document.querySelectorAll('.theme-toggle').forEach((button) => {
       button.addEventListener('click', toggle);
     });
-    if (window.matchMedia) {
-      const query = window.matchMedia('(prefers-color-scheme: dark)');
-      const onChange = () => { if (!savedTheme()) apply(systemTheme()); };
-      if (query.addEventListener) query.addEventListener('change', onChange);
-      else if (query.addListener) query.addListener(onChange);
+    if (media) {
+      const onSystemChange = () => {
+        if (!savedTheme()) apply(systemTheme());
+      };
+      if (media.addEventListener) media.addEventListener('change', onSystemChange);
+      else if (media.addListener) media.addListener(onSystemChange);
     }
   }
 

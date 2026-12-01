@@ -110,13 +110,15 @@ const TV = (() => {
   }
 
   function copyText(text, button) {
+    const label = button ? (button.querySelector('.copy-label') || button) : null;
+    const original = label ? label.textContent : '';
+
     const done = () => {
       if (!button) return;
-      const original = button.textContent;
-      button.textContent = 'Copied';
+      label.textContent = 'Copied';
       button.classList.add('copied');
       setTimeout(() => {
-        button.textContent = original;
+        label.textContent = original;
         button.classList.remove('copied');
       }, 1400);
     };
@@ -124,8 +126,8 @@ const TV = (() => {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done).catch(() => {
         if (!button) return;
-        button.textContent = 'Copy failed';
-        setTimeout(() => { button.textContent = 'Copy'; }, 1400);
+        label.textContent = 'Copy failed';
+        setTimeout(() => { label.textContent = original; }, 1400);
       });
       return;
     }
@@ -141,7 +143,7 @@ const TV = (() => {
       document.execCommand('copy');
       done();
     } catch (_) {
-      if (button) button.textContent = 'Copy failed';
+      if (label) label.textContent = 'Copy failed';
     }
     document.body.removeChild(area);
   }
@@ -179,22 +181,9 @@ const TV = (() => {
     });
   }
 
-  function setupBackToTop() {
-    const button = document.getElementById('backToTop');
-    if (!button) return;
-
-    const onScroll = () => button.classList.toggle('visible', window.scrollY > 400);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    button.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
   function init() {
     setupMenu();
     setupCopy();
-    setupBackToTop();
     document.addEventListener('error', (event) => {
       const img = event.target;
       if (img.tagName !== 'IMG' || !img.classList.contains('tool-icon') || img.dataset.fallback) return;

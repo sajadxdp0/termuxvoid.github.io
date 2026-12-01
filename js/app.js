@@ -3,7 +3,7 @@
    ============================================ */
 
 const App = (() => {
-  const PREVIEW = 9;
+  const PREVIEW = 10;
   let allPackages = [];
   let group = 'all';
   let showAll = false;
@@ -28,6 +28,11 @@ const App = (() => {
       updateStats(allPackages.length);
       stampIndex(allPackages.length);
       applyFilters();
+
+      if (location.hash) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
     } catch (error) {
       gridError(grid, error.message);
     }
@@ -98,7 +103,7 @@ const App = (() => {
       .map((item) => {
         const count = item.key === 'all' ? allPackages.length : counts[item.key];
         return `<button type="button" class="chip${item.key === group ? ' is-active' : ''}" data-group="${item.key}" aria-pressed="${item.key === group}">
-          <img src="${TV.categoryIcon(item.key)}" alt="" width="17" height="17">
+          <span class="chip__icon" style="-webkit-mask-image:url(${TV.categoryIcon(item.key)});mask-image:url(${TV.categoryIcon(item.key)})" aria-hidden="true"></span>
           <span>${item.label}</span><b>${count}</b>
         </button>`;
       })
@@ -130,7 +135,7 @@ const App = (() => {
       container.innerHTML = `<div class="empty-state empty-state--full">
         <span class="empty-state__icon">?</span>
         <p>${label}.</p>
-        <button type="button" class="btn btn--small" data-action="reset">Clear filters</button>
+        <button type="button" class="btn btn--small" data-action="reset"><svg class="ico ico--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Clear filters</button>
       </div>`;
       return;
     }
@@ -141,7 +146,7 @@ const App = (() => {
     let html = shown.map((pkg) => toolRecord(pkg)).join('');
     if (capped) {
       html += `<div class="viewmore">
-        <button type="button" class="btn btn--paper" data-action="viewall">View all ${packages.length} tools <span class="arrow">↓</span></button>
+        <button type="button" class="btn btn--paper" data-action="viewall">View all ${packages.length} tools <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>`;
     }
     container.innerHTML = html;
@@ -154,7 +159,7 @@ const App = (() => {
     const groupLabel = TV.groupLabel(pkg.section);
     const homepage = TV.safeUrl(pkg.homepage);
     const link = homepage
-      ? `<a class="record__link" href="${TV.escapeHtml(homepage)}" target="_blank" rel="noopener">Homepage ↗</a>`
+      ? `<a class="record__link" href="${TV.escapeHtml(homepage)}" target="_blank" rel="noopener">Homepage <svg class="ico ico--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`
       : '';
 
     return `<article class="record" data-group="${groupKey}">
@@ -168,10 +173,10 @@ const App = (() => {
       </div>
       <p class="record__desc">${TV.escapeHtml(pkg.description)}</p>
       <div class="record__foot">
-        <button type="button" class="record__install" data-copy="${TV.escapeHtml(command)}" aria-label="Copy install command for ${name}">$ ${TV.escapeHtml(command)}</button>
+        <button type="button" class="record__install" data-copy="${TV.escapeHtml(command)}" aria-label="Copy install command for ${name}"><span class="copy-label">$ ${TV.escapeHtml(command)}</span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
         <div class="record__links">
           ${link}
-          <a class="record__more" href="tool.html?name=${encodeURIComponent(pkg.name)}">Details <span aria-hidden="true">→</span></a>
+          <a class="record__more" href="tool.html?name=${encodeURIComponent(pkg.name)}">Details <svg class="ico ico--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </article>`;
@@ -192,11 +197,8 @@ const App = (() => {
   }
 
   function updateStats(count) {
-    document.querySelectorAll('#heroCount, #heroCount2').forEach((el) => {
-      el.textContent = count;
-    });
     const input = document.getElementById('searchInput');
-    if (input) input.placeholder = 'Search ' + count + ' security tools…';
+    if (input) input.placeholder = 'Search ' + count + ' packages…';
     const countEl = document.getElementById('toolCount');
     if (!countEl) return;
 
@@ -216,10 +218,11 @@ const App = (() => {
 
   function stampIndex(count) {
     const now = new Date();
+    const clock = now.toISOString().slice(11, 16);
     const stamp = document.getElementById('syncStamp');
     const aside = document.getElementById('syncAside');
     if (stamp) {
-      stamp.textContent = 'INDEX LOADED ' + now.toISOString().slice(11, 16) + ' UTC';
+      stamp.textContent = 'INDEX LOADED ' + clock + ' UTC';
     }
     if (aside) aside.textContent = count + ' TOOLS · APT + PACMAN';
   }
@@ -228,7 +231,7 @@ const App = (() => {
     container.innerHTML = `<div class="error-state error-state--full">
       <span class="error-state__icon">!</span>
       <p class="error-state__msg">Could not read the repository index: ${TV.escapeHtml(message)}</p>
-      <button type="button" class="btn btn--small" data-action="retry">Try again</button>
+      <button type="button" class="btn btn--small" data-action="retry"><svg class="ico ico--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Try again</button>
     </div>`;
     const aside = document.getElementById('syncAside');
     if (aside) aside.textContent = 'INDEX UNREADABLE';
@@ -253,7 +256,6 @@ const App = (() => {
   }
 
   function setupScrollChrome() {
-    const feed = document.getElementById('feed');
     const navLinks = Array.from(document.querySelectorAll('.masthead__nav a[href^="#"]'));
     const sections = navLinks
       .map((link) => document.querySelector(link.getAttribute('href')))
@@ -261,15 +263,14 @@ const App = (() => {
 
     function onScroll() {
       const y = window.scrollY;
-      if (feed) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        feed.style.transform = 'scaleY(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
-      }
       if (!sections.length) return;
       let current = sections[0];
       sections.forEach((section) => {
         if (section.offsetTop - 150 <= y) current = section;
       });
+      if (y + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1];
+      }
       navLinks.forEach((link, index) => {
         const active = sections[index] === current;
         link.classList.toggle('active', active);
